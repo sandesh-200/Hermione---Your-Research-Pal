@@ -33,4 +33,8 @@ def scrape_url(url:str)->str:
     except Exception as e:
         return f"Could not scrape URL: {str(e)}"
 
-    
+
+if __name__ == "__main__":
+    print(scrape_url.invoke({
+        "url": "https://www.python.org/"
+    }))

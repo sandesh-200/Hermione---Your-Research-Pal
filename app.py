@@ -204,19 +204,22 @@ if st.session_state.running:
                 }
             )["messages"][-1].content
 
-            status.update(label="Reading the best source…")
-            results["reader"] = build_reader_agent().invoke(
+            status.update(label="Testing reader agent...")
+
+            reader_agent = build_reader_agent()
+
+            reader_response = reader_agent.invoke(
                 {
-                    "messages": [
-                        (
-                            "user",
-                            f"Based on these search results about '{topic_val}', "
-                            f"pick the most relevant URL and scrape it for deeper content.\n\n"
-                            f"{results['search'][:800]}",
-                        )
-                    ]
-                }
-            )["messages"][-1].content
+        "messages": [
+            ("user", "Scrape this URL and summarize it: https://www.python.org/")
+        ]
+    },
+    config={"recursion_limit": 10}
+)
+
+            results["reader"] = reader_response["messages"][-1].content
+
+            st.write(results["reader"])
 
             status.update(label="Drafting report…")
             results["writer"] = writer_chain.invoke(

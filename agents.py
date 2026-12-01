@@ -23,11 +23,18 @@ def build_search_agent():
         tools=[web_search]
     )
 
-#second agent
 def build_reader_agent():
     return create_agent(
         model=llm,
-        tools=[scrape_url]
+        tools=[scrape_url],
+        system_prompt="""
+        You are a web content reader.
+
+        1. Select exactly ONE relevant URL.
+        2. Call scrape_url exactly ONCE.
+        3. Summarize the returned content.
+        4. Do not call any additional tools.
+        """
     )
 
 #writer chain
