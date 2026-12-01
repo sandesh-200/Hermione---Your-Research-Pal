@@ -1,0 +1,7 @@
+# Save as .streamlit/config.toml in your project root
+[theme]
+base = "light"
+primaryColor = "#0F5C8C"
+backgroundColor = "#F4F6F7"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14181F"
