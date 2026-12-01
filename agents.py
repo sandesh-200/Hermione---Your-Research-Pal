@@ -11,10 +11,16 @@ load_dotenv()
 groq_api_key = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY")
 
 llm = ChatGroq(
-    model="openai/gpt-oss-20b",
-    temperature=0.7,
-    api_key=groq_api_key
+    model="qwen/qwen3.8-27b",
+    temperature=0.2,
+    max_tokens=1024,
+    api_key=groq_api_key,
+    max_retries=1,
+    timeout=60
 )
+
+
+
 
 #first agent
 def build_search_agent():
@@ -78,3 +84,4 @@ One line verdict:
 ])
 
 critic_chain = critic_prompt | llm | StrOutputParser()
+

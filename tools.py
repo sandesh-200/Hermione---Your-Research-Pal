@@ -4,7 +4,6 @@ from bs4 import BeautifulSoup
 from tavily import TavilyClient
 import os
 from dotenv import load_dotenv
-from rich import print
 load_dotenv()
 
 tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
@@ -32,9 +31,3 @@ def scrape_url(url:str)->str:
         return soup.get_text(separator=" ",strip=True)[:3000]
     except Exception as e:
         return f"Could not scrape URL: {str(e)}"
-
-
-if __name__ == "__main__":
-    print(scrape_url.invoke({
-        "url": "https://www.python.org/"
-    }))
